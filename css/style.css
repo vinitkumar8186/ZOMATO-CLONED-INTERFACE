@@ -1,0 +1,360 @@
+/* ================================
+   ZOMATO RED THEME
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff;
+    color: #333;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+header {
+    height: 75px;
+    background: #e23744;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+.logo img {
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+header ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s ease;
+}
+
+header ul li a:hover {
+    color: #ffd9dc;
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+main section:first-child {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+}
+
+/* Video background */
+
+main section:first-child video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Dark red overlay */
+
+main section:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(150, 0, 15, 0.65),
+        rgba(220, 30, 50, 0.70)
+    );
+
+    z-index: -1;
+}
+
+/* Hero logo */
+
+main section:first-child > img {
+    width: 260px;
+    max-width: 70%;
+    margin-bottom: 25px;
+
+    animation: logoFloat 2s ease-in-out infinite alternate;
+}
+
+/* Hero text */
+
+main section:first-child p {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    animation: fadeUp 1.2s ease;
+}
+
+/* Hide video controls */
+
+main section:first-child video::-webkit-media-controls {
+    display: none !important;
+}
+
+/* ================================
+   ABOUT / FOOD SECTION
+================================ */
+
+main section:nth-child(2) {
+    padding: 90px 8%;
+    background: #fff5f5;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 70px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 42px;
+    color: #e23744;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.about-text h2::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    background: #e23744;
+    border-radius: 5px;
+
+    margin-top: 12px;
+}
+
+.about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+/* ================================
+   FEATURE CARDS
+================================ */
+
+.food-features {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 25px;
+
+    border-radius: 15px;
+    border: 1px solid #ffd5d8;
+
+    box-shadow: 0 8px 25px rgba(226, 55, 68, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(226, 55, 68, 0.22);
+}
+
+.feature-card h3 {
+    color: #e23744;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    background: #b91c2a;
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+
+    font-size: 15px;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes logoFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards animation class */
+
+.feature-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Initial state for JS animation */
+
+.feature-card {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 0 4%;
+    }
+
+    header ul {
+        gap: 18px;
+    }
+
+    header ul li a {
+        font-size: 14px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 45px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text h2::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .food-features {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main section:first-child {
+        min-height: 550px;
+    }
+
+    main section:first-child > img {
+        width: 200px;
+    }
+
+    main section:first-child p {
+        font-size: 21px;
+    }
+
+    main section:nth-child(2) {
+        padding: 60px 6%;
+    }
+
+    .about-text h2 {
+        font-size: 32px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+    }
+
+    .food-features {
+        grid-template-columns: 1fr;
+    }
+}
